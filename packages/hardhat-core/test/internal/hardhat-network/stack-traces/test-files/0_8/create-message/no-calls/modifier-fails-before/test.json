@@ -15,7 +15,8 @@
           }
         },
         {
-          "type": "REVERT_ERROR",
+          "type": "PANIC_ERROR",
+          "errorCode": "1",
           "sourceReference": {
             "contract": "C",
             "file": "c.sol",
