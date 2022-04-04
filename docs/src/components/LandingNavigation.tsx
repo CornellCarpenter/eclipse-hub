@@ -35,7 +35,7 @@ const ControlsContainer = styled.section`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: ${tm(({ colors }) => colors.neutral0)};
+  background-color: ${tm(({ colors }) => colors.transparent)};
   box-sizing: border-box;
   max-width: 960px;
   cursor: pointer;
@@ -47,7 +47,7 @@ const LogoContainer = styled.a`
   align-items: center;
   padding: 4px 8px;
   box-sizing: border-box;
-  background-color: ${tm(({ colors }) => colors.neutral0)};
+  background-color: ${tm(({ colors }) => colors.transparent)};
   border: none;
   cursor: pointer;
 `;
