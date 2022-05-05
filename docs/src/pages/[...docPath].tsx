@@ -1,5 +1,6 @@
 import type { NextPage, GetStaticProps, GetStaticPaths } from "next";
-import { MDXRemote } from "next-mdx-remote";
+import { MDXRemoteSerializeResult } from "next-mdx-remote";
+
 import {
   getCommitDate,
   getEditLink,
@@ -9,50 +10,16 @@ import {
   readMDFileFromPathOrIndex,
   withIndexFile,
 } from "../model/markdown";
-import Title from "../components/mdxComponents/Title";
-import Paragraph from "../components/mdxComponents/Paragraph";
-import CodeBlocks from "../components/mdxComponents/CodeBlocks";
-import Admonition from "../components/mdxComponents/Admonition";
 import DocumentationLayout from "../components/DocumentationLayout";
 import { createLayouts } from "../model/layout";
-import { IDocumentationSidebarStructure } from "../components/types";
-import UnorderedList from "../components/mdxComponents/UnorderedList";
-import HorizontalRule from "../components/mdxComponents/HorizontalRule";
-import MDLink from "../components/mdxComponents/MDLink";
-import Table from "../components/mdxComponents/Table";
-import MDImage from "../components/mdxComponents/MDImage";
-import OrderedList from "../components/mdxComponents/OrderedList";
+import {
+  IDocumentationSidebarStructure,
+  IFooterNavigation,
+} from "../components/types";
+import { IFrontMatter } from "../model/types";
 
-const components = {
-  h1: Title.H1,
-  h2: Title.H2,
-  h3: Title.H3,
-  h4: Title.H4,
-  h5: Title.H5,
-  p: Paragraph,
-  code: CodeBlocks.Code,
-  pre: CodeBlocks.Pre,
-  tip: Admonition.Tip,
-  warning: Admonition.Warning,
-  ul: UnorderedList,
-  ol: OrderedList,
-  hr: HorizontalRule,
-  a: MDLink,
-  table: Table,
-  img: MDImage,
-};
-
-interface IFrontMatter {
-  seoTitle: string;
-  seoDescription: string;
-}
-
-interface IFooterNavigation {
-  href: string;
-  label: string;
-}
 interface IDocPage {
-  mdxSource: string;
+  mdxSource: MDXRemoteSerializeResult;
   frontMatter: IFrontMatter;
   layout: IDocumentationSidebarStructure;
   prev: IFooterNavigation;
@@ -78,10 +45,8 @@ const DocPage: NextPage<IDocPage> = ({
       }}
       sidebarLayout={layout}
       footerNavigation={{ prev, next, lastEditDate, editLink }}
-    >
-      {/* @ts-ignore */}
-      <MDXRemote {...mdxSource} components={components} />
-    </DocumentationLayout>
+      mdxSource={mdxSource}
+    />
   );
 };
 
