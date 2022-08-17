@@ -1,13 +1,5 @@
-deployer: public(address)
-addr: public(address)
-num: public(wei_value)
+# @version 0.3.0
 
-@public
-def __init__(_addr: address, _num: wei_value):
-    self.addr = _addr
-    self.num = _num
-    self.deployer = msg.sender
-
-@public
-def increase():
-  self.num = self.num + 2
+@external
+def test() -> int128:
+  return 42
