@@ -120,6 +120,8 @@ async function resolveArtifactForCallableFuture(
       throw new Error(`Cannot call virtual future`);
     case "call":
       throw new Error(`Cannot call call future`);
+    case "await":
+      throw new Error(`Cannot call await future`);
     default:
       return assertNeverDeploymentFuture(future);
   }
