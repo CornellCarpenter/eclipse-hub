@@ -249,7 +249,7 @@ describe("deployment builder - calls", () => {
       assert.isDefined(deploymentGraph);
     });
 
-    it("should have four nodes", () => {
+    it("should have two nodes", () => {
       assert.equal(deploymentGraph.vertexes.size, 2);
     });
 
