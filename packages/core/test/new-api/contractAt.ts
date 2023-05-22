@@ -10,7 +10,7 @@ describe("contractAt", () => {
     const moduleWithContractFromArtifactDefinition = defineModule(
       "Module1",
       (m) => {
-        const contract1 = m.contractAt("Contract1", "0xtest", fakeArtifact);
+        const contract1 = m.contractAt("Contract1", "0xtest");
 
         return { contract1 };
       }
@@ -48,7 +48,7 @@ describe("contractAt", () => {
       "Module1",
       (m) => {
         const example = m.contract("Example");
-        const another = m.contractAt("Another", "0xtest", fakeArtifact, {
+        const another = m.contractAt("Another", "0xtest", {
           after: [example],
         });
 
@@ -77,7 +77,7 @@ describe("contractAt", () => {
         const example = m.contract("Example");
         const call = m.staticCall(example, "getAddress");
 
-        const another = m.contractAt("Another", call, fakeArtifact);
+        const another = m.contractAt("Another", call);
 
         return { example, another };
       }
@@ -108,13 +108,13 @@ describe("contractAt", () => {
           const sameContract1 = m.contractAt(
             "SameContract",
             "0x123",
-            fakeArtifact,
+
             { id: "first" }
           );
           const sameContract2 = m.contractAt(
             "SameContract",
             "0x123",
-            fakeArtifact,
+
             {
               id: "second",
             }
@@ -169,7 +169,7 @@ describe("contractAt", () => {
         const sameContract1 = m.contractAt(
           "SameContract",
           "0x123",
-          fakeArtifact,
+
           {
             id: "same",
           }
@@ -177,7 +177,7 @@ describe("contractAt", () => {
         const sameContract2 = m.contractAt(
           "SameContract",
           "0x123",
-          fakeArtifact,
+
           {
             id: "same",
           }
