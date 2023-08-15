@@ -1,6 +1,9 @@
 import { assertIgnitionInvariant } from "../../utils/assertions";
 import { DeploymentState } from "../types/deployment-state";
-import { DeploymentExecutionState } from "../types/execution-state";
+import {
+  DeploymentExecutionState,
+  ExecutionSateType,
+} from "../types/execution-state";
 
 export function findDeploymentExecutionStateBy(
   deployment: DeploymentState,
@@ -14,7 +17,7 @@ export function findDeploymentExecutionStateBy(
   );
 
   assertIgnitionInvariant(
-    exState.type === "DEPLOYMENT_EXECUTION_STATE",
+    exState.type === ExecutionSateType.DEPLOYMENT_EXECUTION_STATE,
     `Expected execution state for ${futureId} to be a deployment execution state, but instead it was ${exState.type}`
   );
 
