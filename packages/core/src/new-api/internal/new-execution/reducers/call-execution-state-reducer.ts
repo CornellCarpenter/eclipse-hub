@@ -15,6 +15,7 @@ import {
   CallExecutionStateInitializeMessage,
   JournalMessageType,
   NetworkInteractionRequestMessage,
+  StaticCallCompleteMessage,
   TransactionConfirmMessage,
   TransactionSendMessage,
 } from "../types/messages";
@@ -22,6 +23,7 @@ import {
 import {
   appendNetworkInteraction,
   appendTransactionToOnchainInteraction,
+  completeStaticCall,
   confirmTransaction,
 } from "./network-interaction-helpers";
 
@@ -29,10 +31,11 @@ export function callExecutionStateReducer(
   state: CallExecutionState,
   action:
     | CallExecutionStateInitializeMessage
+    | CallExecutionStateCompleteMessage
     | NetworkInteractionRequestMessage
     | TransactionSendMessage
     | TransactionConfirmMessage
-    | CallExecutionStateCompleteMessage
+    | StaticCallCompleteMessage
 ): CallExecutionState {
   switch (action.type) {
     case JournalMessageType.CALL_EXECUTION_STATE_INITIALIZE:
@@ -45,6 +48,8 @@ export function callExecutionStateReducer(
       return appendTransactionToOnchainInteraction(state, action);
     case JournalMessageType.TRANSACTION_CONFIRM:
       return confirmTransaction(state, action);
+    case JournalMessageType.STATIC_CALL_COMPLETE:
+      return completeStaticCall(state, action);
   }
 }
 
