@@ -32,7 +32,7 @@ describe("DeploymentStateReducer", () => {
     const differentAddress = "0xBA12222222228d8Ba445958a75a0704d566BF2C8";
 
     let updatedDeploymentState: DeploymentState;
-    let updatedCallExState: CallExecutionState;
+    let updatedStaticCallExState: CallExecutionState;
 
     const initializeCallExecutionStateMessage: CallExecutionStateInitializeMessage =
       {
@@ -171,7 +171,7 @@ describe("DeploymentStateReducer", () => {
           initializeCallExecutionStateMessage,
         ]);
 
-        updatedCallExState = findCallExecutionStateBy(
+        updatedStaticCallExState = findCallExecutionStateBy(
           updatedDeploymentState,
           "Call1"
         );
@@ -179,7 +179,7 @@ describe("DeploymentStateReducer", () => {
 
       it("should populate a call execution state for the future", () => {
         assert.equal(
-          updatedCallExState.type,
+          updatedStaticCallExState.type,
           ExecutionSateType.CALL_EXECUTION_STATE
         );
       });
@@ -192,16 +192,17 @@ describe("DeploymentStateReducer", () => {
           requestNetworkInteractionMessage,
         ]);
 
-        updatedCallExState = findCallExecutionStateBy(
+        updatedStaticCallExState = findCallExecutionStateBy(
           updatedDeploymentState,
           "Call1"
         );
       });
 
       it("should populate a new onchain interaction", () => {
-        assert.equal(updatedCallExState.networkInteractions.length, 1);
+        assert.equal(updatedStaticCallExState.networkInteractions.length, 1);
 
-        const networkInteraction = updatedCallExState.networkInteractions[0];
+        const networkInteraction =
+          updatedStaticCallExState.networkInteractions[0];
 
         assertIgnitionInvariant(
           networkInteraction.type ===
@@ -227,7 +228,7 @@ describe("DeploymentStateReducer", () => {
           sendTransactionMessage,
         ]);
 
-        updatedCallExState = findCallExecutionStateBy(
+        updatedStaticCallExState = findCallExecutionStateBy(
           updatedDeploymentState,
           "Call1"
         );
@@ -235,14 +236,14 @@ describe("DeploymentStateReducer", () => {
 
       it("should populate the transaction against the network interaction", () => {
         const networkInteraction = findOnchainInteractionBy(
-          updatedCallExState,
+          updatedStaticCallExState,
           1
         );
 
         assert.equal(networkInteraction.transactions.length, 1);
 
         const transaction = findTransactionBy(
-          updatedCallExState,
+          updatedStaticCallExState,
           1,
           "0xdeadbeef"
         );
@@ -261,7 +262,7 @@ describe("DeploymentStateReducer", () => {
           confirmTransactionMessage,
         ]);
 
-        updatedCallExState = findCallExecutionStateBy(
+        updatedStaticCallExState = findCallExecutionStateBy(
           updatedDeploymentState,
           "Call1"
         );
@@ -269,7 +270,7 @@ describe("DeploymentStateReducer", () => {
 
       it("should set the receipt against the successful transaction", () => {
         const transaction = findTransactionBy(
-          updatedCallExState,
+          updatedStaticCallExState,
           1,
           "0xdeadbeef"
         );
@@ -282,7 +283,7 @@ describe("DeploymentStateReducer", () => {
 
       it("should clear all other transactions for the network interaction", () => {
         const networkInteraction = findOnchainInteractionBy(
-          updatedCallExState,
+          updatedStaticCallExState,
           1
         );
 
@@ -301,21 +302,21 @@ describe("DeploymentStateReducer", () => {
           callSuccessMessage,
         ]);
 
-        updatedCallExState = findCallExecutionStateBy(
+        updatedStaticCallExState = findCallExecutionStateBy(
           updatedDeploymentState,
           "Call1"
         );
       });
 
       it("should set the result against the execution state", () => {
-        assert.deepStrictEqual(updatedCallExState.result, {
+        assert.deepStrictEqual(updatedStaticCallExState.result, {
           type: ExecutionResultType.SUCCESS,
         });
       });
 
       it("should update the status to success", () => {
         assert.deepStrictEqual(
-          updatedCallExState.status,
+          updatedStaticCallExState.status,
           ExecutionStatus.SUCCESS
         );
       });
@@ -330,20 +331,20 @@ describe("DeploymentStateReducer", () => {
           callFailsWithRevertMessage,
         ]);
 
-        updatedCallExState = findCallExecutionStateBy(
+        updatedStaticCallExState = findCallExecutionStateBy(
           updatedDeploymentState,
           "Call1"
         );
       });
 
       it("should set the result as a revert", () => {
-        assert.deepStrictEqual(updatedCallExState.result, {
+        assert.deepStrictEqual(updatedStaticCallExState.result, {
           type: ExecutionResultType.REVERTED_TRANSACTION,
         });
       });
 
       it("should update the status to failed", () => {
-        assert.equal(updatedCallExState.status, ExecutionStatus.FAILED);
+        assert.equal(updatedStaticCallExState.status, ExecutionStatus.FAILED);
       });
     });
 
@@ -355,14 +356,14 @@ describe("DeploymentStateReducer", () => {
           callFailsOnStaticCall,
         ]);
 
-        updatedCallExState = findCallExecutionStateBy(
+        updatedStaticCallExState = findCallExecutionStateBy(
           updatedDeploymentState,
           "Call1"
         );
       });
 
       it("should set the result as a static call error", () => {
-        assert.deepStrictEqual(updatedCallExState.result, {
+        assert.deepStrictEqual(updatedStaticCallExState.result, {
           type: ExecutionResultType.STATIC_CALL_ERROR,
           error: {
             type: EvmExecutionResultTypes.REVERT_WITH_REASON,
@@ -372,7 +373,7 @@ describe("DeploymentStateReducer", () => {
       });
 
       it("should update the status to failed", () => {
-        assert.equal(updatedCallExState.status, ExecutionStatus.FAILED);
+        assert.equal(updatedStaticCallExState.status, ExecutionStatus.FAILED);
       });
     });
 
@@ -383,14 +384,14 @@ describe("DeploymentStateReducer", () => {
           callFailsOnStrategyError,
         ]);
 
-        updatedCallExState = findCallExecutionStateBy(
+        updatedStaticCallExState = findCallExecutionStateBy(
           updatedDeploymentState,
           "Call1"
         );
       });
 
       it("should set the result as a strategy error", () => {
-        assert.deepStrictEqual(updatedCallExState.result, {
+        assert.deepStrictEqual(updatedStaticCallExState.result, {
           type: ExecutionResultType.STRATEGY_ERROR,
           error:
             "Transaction 0xdeadbeaf confirmed but it didn't create a contract",
@@ -398,7 +399,7 @@ describe("DeploymentStateReducer", () => {
       });
 
       it("should update the status to failed", () => {
-        assert.equal(updatedCallExState.status, ExecutionStatus.FAILED);
+        assert.equal(updatedStaticCallExState.status, ExecutionStatus.FAILED);
       });
     });
 
@@ -410,14 +411,14 @@ describe("DeploymentStateReducer", () => {
           callFailOnSimulationError,
         ]);
 
-        updatedCallExState = findCallExecutionStateBy(
+        updatedStaticCallExState = findCallExecutionStateBy(
           updatedDeploymentState,
           "Call1"
         );
       });
 
       it("should set the result as a simulation error", () => {
-        assert.deepStrictEqual(updatedCallExState.result, {
+        assert.deepStrictEqual(updatedStaticCallExState.result, {
           type: ExecutionResultType.SIMULATION_ERROR,
           error: {
             type: EvmExecutionResultTypes.REVERT_WITH_REASON,
@@ -427,7 +428,7 @@ describe("DeploymentStateReducer", () => {
       });
 
       it("should update the status to failed", () => {
-        assert.equal(updatedCallExState.status, ExecutionStatus.FAILED);
+        assert.equal(updatedStaticCallExState.status, ExecutionStatus.FAILED);
       });
     });
   });

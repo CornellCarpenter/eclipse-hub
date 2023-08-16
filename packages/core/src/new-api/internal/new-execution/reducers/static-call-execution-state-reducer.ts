@@ -31,10 +31,10 @@ export function staticCallExecutionStateReducer(
   state: StaticCallExecutionState,
   action:
     | StaticCallExecutionStateInitializeMessage
+    | StaticCallExecutionStateCompleteMessage
     | NetworkInteractionRequestMessage
     | TransactionSendMessage
     | TransactionConfirmMessage
-    | StaticCallExecutionStateCompleteMessage
     | StaticCallCompleteMessage
 ): StaticCallExecutionState {
   switch (action.type) {
@@ -79,12 +79,14 @@ function completeStaticCallExecutionState(
   message: StaticCallExecutionStateCompleteMessage
 ): StaticCallExecutionState {
   return produce(state, (draft: StaticCallExecutionState): void => {
-    draft.status = _mapCallExecutionResultTypeToExecutionStatus(message.result);
+    draft.status = _mapStaticCallExecutionResultTypeToExecutionStatus(
+      message.result
+    );
     draft.result = message.result;
   });
 }
 
-function _mapCallExecutionResultTypeToExecutionStatus(
+function _mapStaticCallExecutionResultTypeToExecutionStatus(
   result: CallExecutionResult
 ) {
   switch (result.type) {
