@@ -35,6 +35,10 @@ export class BasicExecutionStrategy implements ExecutionStrategy {
 
   constructor(private readonly _loadArtifact: LoadArtifactFunction) {}
 
+  public async init(): Promise<void> {
+    // Nothing to do
+  }
+
   public async *executeDeployment(
     executionState: DeploymentExecutionState
   ): DeploymentStrategyGenerator {
