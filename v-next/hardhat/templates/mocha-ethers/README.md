@@ -6,10 +6,10 @@
 
 This project demonstrates basic Hardhat usecases within a TypeScript project. It comes with:
 
-* a minimal Hardhat configuration file
-* JS/TS integration tests
-* Solidity Tests
-* A script demonstrating how to deploy a contract to an in-memory Hardhat node simulating Base (an Optimism l2 chain)
+- a minimal Hardhat configuration file
+- JS/TS integration tests
+- Solidity Tests
+- A script demonstrating how to deploy a contract to an in-memory Hardhat node simulating Base (an Optimism l2 chain)
 
 ## Usage
 
@@ -17,15 +17,13 @@ This project demonstrates basic Hardhat usecases within a TypeScript project. It
 
 For integration testing it uses the Mocha test runner and the Ethers.js library for interacting with Ethereum nodes.
 
-Try running the following commands to see Hardhat in action:
+Try running the following commands to see Hardhat's testing in action:
 
 ```shell
 # Run the both the mocha integration test suite
 # and the Solidity Test suite
 npx hardhat3 test
 ```
-
-Hardhat v3 comes with support for simulating chains other than Ethereum l1. To deploy against an
 
 ### Multi-chain support
 
