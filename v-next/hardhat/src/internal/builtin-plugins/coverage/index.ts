@@ -1,5 +1,7 @@
 import type { HardhatPlugin } from "../../../types/plugins.js";
 
+import chalk from "chalk";
+
 import { task } from "../../core/config.js";
 
 const hardhatPlugin: HardhatPlugin = {
@@ -9,7 +11,9 @@ const hardhatPlugin: HardhatPlugin = {
       .setDescription("Not implemented yet - to be available soon")
       .setAction(() =>
         console.log(
-          "This task will be implemented soon. Please check our communication channels for updates.",
+          chalk.yellow(
+            "This task will be implemented soon. Please check our communication channels for updates.",
+          ),
         ),
       )
       .build(),
