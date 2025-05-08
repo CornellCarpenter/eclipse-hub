@@ -37,6 +37,12 @@ describe("revert", () => {
     await viem.assertions.revert(contract.read.alwaysRevert());
   });
 
+  it("should check that the function reverts when called within nested contracts", async () => {
+    const contract = await viem.deployContract("RevertWithNestedError");
+
+    await viem.assertions.revert(contract.read.nestedRevert());
+  });
+
   it("should throw because the function does not revert", async () => {
     const contract = await viem.deployContract("Revert");
 
