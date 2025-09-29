@@ -1,5 +1,20 @@
 # @nomicfoundation/hardhat-verify
 
+## 3.0.3
+
+### Patch Changes
+
+- 0c03b09: Fixed a bug that prevented verification of contracts imported from npm modules ([#7442](https://github.com/NomicFoundation/hardhat/pull/7442))
+- Updated dependencies [e7b96e0]
+- Updated dependencies [8524156]
+- Updated dependencies [8524156]
+- Updated dependencies [8524156]
+- Updated dependencies [8524156]
+- Updated dependencies [0cec726]
+- Updated dependencies [2f7b4af]
+- Updated dependencies [8524156]
+  - hardhat@3.0.7
+
 ## 3.0.2
 
 ### Patch Changes

@@ -1,5 +1,20 @@
 # @nomicfoundation/hardhat-network-helpers
 
+## 3.0.1
+
+### Patch Changes
+
+- 8524156: Enable fixture sharing across files; fixtures now provide a `connection` parameter [7406](https://github.com/NomicFoundation/hardhat/pull/7406)
+- Updated dependencies [e7b96e0]
+- Updated dependencies [8524156]
+- Updated dependencies [8524156]
+- Updated dependencies [8524156]
+- Updated dependencies [8524156]
+- Updated dependencies [0cec726]
+- Updated dependencies [2f7b4af]
+- Updated dependencies [8524156]
+  - hardhat@3.0.7
+
 ## 3.0.0
 
 ### Major Changes

@@ -1,5 +1,20 @@
 # @nomicfoundation/hardhat-ethers
 
+## 4.0.2
+
+### Patch Changes
+
+- 8524156: Added `network.createServer(...)` to spawn a Hardhat node programmatically ([#6472](https://github.com/NomicFoundation/hardhat/issues/6472))
+- Updated dependencies [e7b96e0]
+- Updated dependencies [8524156]
+- Updated dependencies [8524156]
+- Updated dependencies [8524156]
+- Updated dependencies [8524156]
+- Updated dependencies [0cec726]
+- Updated dependencies [2f7b4af]
+- Updated dependencies [8524156]
+  - hardhat@3.0.7
+
 ## 4.0.1
 
 ### Patch Changes
